@@ -50,7 +50,7 @@ export default function BeneficiaryRecords({
         const { data, error: fetchError } = await supabase
           .from("beneficiaries")
           .select("*")
-          .order("received_date", { ascending: false });
+          .order("received_date", { ascending: true });
 
         if (fetchError) {
           console.error("Supabase fetch error:", fetchError);
