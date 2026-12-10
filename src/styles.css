@@ -18,8 +18,8 @@
   --gold-soft: #E6C56A;
   --gold-light: #F5F0E1;
 
-  --page-bg: #F8F6FB;
-  --card-bg: #FFFFFF;
+  --page-bg: #cfbcecb6;
+  --card-bg: #ffffff;
   --text-primary: #292333;
   --text-secondary: #655E6D;
   --border-color: #D9CDE5;
@@ -86,10 +86,22 @@ select,
 textarea {
   width: 100%;
   padding: 9px;
-  border: 1px solid var(--border-color);
-  border-radius: 4px;
-  background: #FFFFFF;
-  color: var(--text-primary);
+  border: 1px solid #D8C7A5;
+  border-radius: 5px;
+  background: #FFFDF8;
+  color: #45024b;
+}
+
+/* Dropdown options */
+select option {
+  background-color: #FFFDF8;
+  color: #32104A;
+  padding: 10px;
+}
+
+select option:checked {
+  background-color: #32104A;
+  color: #E9DFC9;
 }
 
 input:focus,
@@ -279,7 +291,7 @@ input[type="radio"] {
 }
 
 .page h2 {
-  color: var(--primary);
+  color: #19022c;
 }
 
 .page h3 {
@@ -320,6 +332,7 @@ input[type="radio"] {
   font-size: 13px;
   line-height: 1.55;
   color: var(--text-primary);
+  
 }
 
 .form-title {
@@ -1412,7 +1425,7 @@ tbody tr:hover {
     border-radius: 0;
     padding: 3px 2px;
     background: transparent;
-    color: #000000;
+    color: #32104A;
     font-size: 9pt;
   }
 
@@ -1526,3 +1539,81 @@ tbody tr:hover {
   color: #FFFFFF;
 }
 
+
+/* =========================================================
+   BENEFICIARY FORM — WIDE SCREEN LAYOUT
+========================================================= */
+
+.beneficiary-form-page {
+  width: 96%;
+  max-width: 1600px;
+  margin: 24px auto;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.beneficiary-form-page .a4-form {
+  width: 100%;
+  max-width: 1400px;
+  min-height: auto;
+  margin: 0 auto;
+  padding: 24px;
+  box-sizing: border-box;
+  background: #deb8f1cc;
+  border-radius: 20px;
+  border-color: rgb(116, 60, 128);
+}
+
+/* Keep family table within the screen */
+.beneficiary-form-page .family-table-wrapper {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* =========================================================
+   A4 PORTRAIT — PRINT
+========================================================= */
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  body {
+    background: #FFFFFF !important;
+  }
+
+  .beneficiary-form-page {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .beneficiary-form-page .a4-form {
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #FFFFFF !important;
+    box-shadow: none !important;
+    border: none !important;
+    
+  }
+
+  .beneficiary-form-page .family-table-wrapper {
+    overflow: visible !important;
+  }
+
+  .beneficiary-form-page .family-table {
+    width: 100% !important;
+    table-layout: fixed;
+  }
+
+  .beneficiary-form-page .no-print {
+    display: none !important;
+  }
+}

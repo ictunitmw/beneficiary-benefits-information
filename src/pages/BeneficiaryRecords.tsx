@@ -1,3 +1,4 @@
+
 import { useEffect, useRef, useState } from "react";
 import html2canvas from "html2canvas";
 import { jsPDF } from "jspdf";
@@ -11,8 +12,9 @@ type RecordItem = {
   gn_division: string;
   home_address: string;
   family_members: number;
-  benefits: string[];
-  livestock: string[];
+  benefits: string[] | null;
+  expected_benefits: string[] | null;
+  livestock: string[] | null;
   other_benefits: string | null;
   received_date: string;
   providing_organization: string;
@@ -95,6 +97,7 @@ export default function BeneficiaryRecords({
       record.gn_division,
       record.home_address,
       ...(record.benefits ?? []),
+      ...(record.expected_benefits ?? []),
       ...(record.livestock ?? []),
       record.other_benefits ?? "",
       record.providing_organization ?? "",
@@ -123,8 +126,6 @@ export default function BeneficiaryRecords({
     window.print();
   }
 
-  // Function 2: Generate and download PDF directly.
-  
   // Function 2: Generate and download PDF directly.
   async function handleDownloadPDF() {
     if (
@@ -169,8 +170,6 @@ export default function BeneficiaryRecords({
       const usableWidth = pageWidth - margin * 2;
       const usableHeight = pageHeight - margin * 2;
 
-      // Calculate the image height when fitted to the page width.
-      
       // Height of one PDF page, measured in source-canvas pixels.
       const pageCanvasHeight =
         (usableHeight / usableWidth) * canvas.width;
@@ -181,6 +180,7 @@ export default function BeneficiaryRecords({
 
       for (let page = 0; page < pageCount; page++) {
         const sourceY = page * pageCanvasHeight;
+
         const sliceHeight = Math.min(
           pageCanvasHeight,
           canvas.height - sourceY
@@ -240,13 +240,12 @@ export default function BeneficiaryRecords({
       console.error("PDF download failed:", err);
 
       window.alert(
-        "Unable to download PDF. Try again ."
+        "Unable to download PDF. Try again."
       );
     } finally {
       setDownloadingPDF(false);
     }
   }
-
 
   const actionsDisabled =
     loading ||
@@ -277,7 +276,7 @@ export default function BeneficiaryRecords({
         </button>
       </div>
 
-      <h2>பயனாளிகளின் பதிவுகள்</h2>
+      <h2>Beneficiary Records</h2>
 
       {/* Search is excluded from the downloaded PDF. */}
       <div className="no-print form-field">
@@ -303,7 +302,9 @@ export default function BeneficiaryRecords({
       )}
 
       {loading && (
-        <p role="status">பதிவுகள் ஏற்றப்படுகின்றன...</p>
+        <p role="status">
+          பதிவுகள் ஏற்றப்படுகின்றன...
+        </p>
       )}
 
       {error && (
@@ -323,6 +324,7 @@ export default function BeneficiaryRecords({
                 <th>தொலைபேசி</th>
                 <th>கிராமசேவகர் பிரிவு</th>
                 <th>பெற்ற நன்மைகள்</th>
+                <th>பெற எதிர்பார்க்கும் நன்மைகள்</th>
                 <th>பெற்ற திகதி</th>
                 <th>வழங்கிய நிறுவனம்</th>
               </tr>
@@ -337,19 +339,29 @@ export default function BeneficiaryRecords({
                   <td>{record.phone}</td>
                   <td>{record.gn_division}</td>
 
+                  {/* Received benefits */}
                   <td>
                     {(record.benefits ?? []).join(", ") || "-"}
 
                     {(record.livestock ?? []).length > 0 &&
-                      ` (${record.livestock.join(", ")})`}
+                      ` (${record.livestock!.join(", ")})`}
 
                     {record.other_benefits &&
                       ` — ${record.other_benefits}`}
                   </td>
 
-                  
-                  <td>{formatDate(record.received_date)}</td>
-                  <td>{record.providing_organization || "-"}</td>
+                  {/* Expected benefits */}
+                  <td>
+                    {(record.expected_benefits ?? []).join(", ") || "-"}
+                  </td>
+
+                  <td>
+                    {formatDate(record.received_date)}
+                  </td>
+
+                  <td>
+                    {record.providing_organization || "-"}
+                  </td>
                 </tr>
               ))}
 
@@ -367,4 +379,3 @@ export default function BeneficiaryRecords({
     </section>
   );
 }
-
