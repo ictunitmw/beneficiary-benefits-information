@@ -412,22 +412,23 @@ export default function BeneficiaryForm({ onSaved }: Props) {
         return;
       }
 
-      if (!/^(?:[A-Za-z0-9]{10}|[A-Za-z0-9]{12})$/.test(member.nic)) {
-        setError(
-          `${row}. தே.அ.அ. இலக்கம் 10 அல்லது 12 எழுத்துகள்/இலக்கங்களைக் கொண்டிருக்க வேண்டும்.`
-        );
-        return;
-      }
+      const age = calculateAge(member.birthDate);
+
+if (age !== null && age > 19) {
+  if (!/^(?:[A-Za-z0-9]{10}|[A-Za-z0-9]{12})$/.test(member.nic)) {
+    setError(
+      `${row}. வயது 19 ஐ விட அதிகமாக இருப்பதால் தேசிய அடையாள அட்டை இலக்கத்தை உள்ளிடவும்.`
+    );
+    return;
+  }
+}
 
       if (!member.gender) {
         setError(`${row}. பாலைத் தெரிவுசெய்யவும்.`);
         return;
       }
 
-      if (!member.occupation.trim()) {
-        setError(`${row}. தொழிலை உள்ளிடவும்.`);
-        return;
-      }
+      
 
       if (!member.relationship) {
         setError(`${row}. உறவுமுறையைத் தெரிவுசெய்யவும்.`);
@@ -790,24 +791,23 @@ export default function BeneficiaryForm({ onSaved }: Props) {
 
                       <td>
                         <input
-                          type="text"
-                          aria-label={`அங்கத்தவர் ${index + 1} தேசிய அடையாள அட்டை இலக்கம்`}
-                          value={member.nic}
-                          maxLength={12}
-                          minLength={10}
-                          required
-                          pattern="([A-Za-z0-9]{10}|[A-Za-z0-9]{12})"
-                          title="10 அல்லது 12 எழுத்துகள்/இலக்கங்களை உள்ளிடவும்"
-                          onChange={(e) =>
-                            updateFamilyMember(
-                              index,
-                              "nic",
-                              e.target.value
-                                .replace(/[^A-Za-z0-9]/g, "")
-                                .slice(0, 12)
-                            )
-                          }
-                        />
+  type="text"
+  aria-label={`அங்கத்தவர் ${index + 1} தேசிய அடையாள அட்டை இலக்கம்`}
+  value={member.nic}
+  maxLength={12}
+  required={age !== null && age > 19}
+  pattern="([A-Za-z0-9]{10}|[A-Za-z0-9]{12})"
+  title="10 அல்லது 12 எழுத்துகள்/இலக்கங்களை உள்ளிடவும்"
+  onChange={(e) =>
+    updateFamilyMember(
+      index,
+      "nic",
+      e.target.value
+        .replace(/[^A-Za-z0-9]/g, "")
+        .slice(0, 12)
+    )
+  }
+/>
                       </td>
 
                       <td>
@@ -832,18 +832,17 @@ export default function BeneficiaryForm({ onSaved }: Props) {
 
                       <td>
                         <input
-                          type="text"
-                          aria-label={`அங்கத்தவர் ${index + 1} தொழில்`}
-                          value={member.occupation}
-                          required
-                          onChange={(e) =>
-                            updateFamilyMember(
-                              index,
-                              "occupation",
-                              e.target.value
-                            )
-                          }
-                        />
+  type="text"
+  aria-label={`அங்கத்தவர் ${index + 1} தொழில்`}
+  value={member.occupation}
+  onChange={(e) =>
+    updateFamilyMember(
+      index,
+      "occupation",
+      e.target.value
+    )
+  }
+/>
                       </td>
 
                       <td>
